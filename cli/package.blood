@@ -1,0 +1,8 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+Package {
+    name: "blood_apps_cli"
+    entry: "blood_apps_cli.main"
+    deps: [ Dep { name: "blood_apps" } ]
+}

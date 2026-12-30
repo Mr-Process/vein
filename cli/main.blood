@@ -1,0 +1,44 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_apps_cli
+
+/// `blood-apps [FILE...]`: count the lines of each file, or of stdin when no
+/// file is given, and print `N name` per file plus a total for two or more.
+/// `blood-apps json [FILE]`: pretty-print JSON from FILE or stdin.
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() > 0 && args[0] == "json" {
+            let text = if args.len() > 1 {
+                std.sys.Fs.read_text(args[1])?
+            } else {
+                std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+            }
+            let pretty = blood_apps.format_json(text) catch {
+                _ => {
+                    std.sys.Stdio.write_err_bytes("invalid JSON\n")?
+                    return
+                }
+            }
+            std.sys.Stdio.write_out("${pretty}\n")?
+            return
+        }
+        if args.len() == 0 {
+            let text = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+            std.sys.Stdio.write_out("${blood_apps.count_lines(text)}\n")?
+            return
+        }
+        let total: u64 = 0
+        for path in args {
+            let text = std.sys.Fs.read_text(path)?
+            let n = blood_apps.count_lines(text)
+            total += n
+            std.sys.Stdio.write_out("${n} ${path}\n")?
+        }
+        if args.len() > 1 {
+            std.sys.Stdio.write_out("${total} total\n")?
+        }
+    }
+}
+
