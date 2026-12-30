@@ -2,7 +2,7 @@
 
 <img src="docs/banner.svg" alt="vein — Count the lines. Tidy the JSON." width="100%">
 
-[![version](https://img.shields.io/badge/version-0.1.0-e11d48?style=flat-square)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.2.0-e11d48?style=flat-square)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-e11d48?style=flat-square)](LICENSE)
 [![language](https://img.shields.io/badge/language-Blood-e11d48?style=flat-square)](https://github.com/anomalyco/blood)
 [![tests](https://img.shields.io/badge/tests-passing-2ea043?style=flat-square)](#tests)
@@ -23,6 +23,8 @@ A single-binary command-line tool written in [Blood](https://github.com/anomalyc
 - `vein FILE...` — print `N name` for each file, and a total when given two or more.
 - `vein` with no arguments — count lines read from standard input.
 - `vein json [FILE]` — read JSON from a file or standard input and print it indented by two spaces.
+- `vein words [FILE...]` — count whitespace-separated words.
+- `vein chars [FILE...]` — count Unicode scalar values.
 
 ## Build and run
 
@@ -46,6 +48,12 @@ $ ./blood_apps main.blood package.blood
 $ printf 'a\nb\n' | ./blood_apps
 2
 
+$ printf 'hello world\nfoo bar baz\n' | ./blood_apps words
+5
+
+$ printf 'hello world\nfoo bar baz\n' | ./blood_apps chars
+24
+
 $ printf '{"name":"vein","tags":["blood","cli"]}' | ./blood_apps json
 {
   "name": "vein",
@@ -67,7 +75,7 @@ $ blood check
 ok: check
 
 $ blood test
-ok listed=0 picked=5 executed=0 passed=5 failed=0 skipped=0 refused=0 cached=5
+ok listed=0 picked=7 executed=0 passed=7 failed=0 skipped=0 refused=0 cached=7
 
 $ blood build
 ok: built blood_apps.main -> blood_apps
@@ -94,7 +102,7 @@ ok: built blood_apps.main -> blood_apps
 - **Issues and questions:** open an [issue](https://github.com/Mr-Process/vein/issues).
 - **Contributing:** fork the repo, work on a branch, run `blood check` and `blood test`, and open a pull request.
 - **Maintainer:** NovaTerra Ventures LLC ([Mr-Process](https://github.com/Mr-Process)).
-- **Status:** v0.1.0, built on Blood 0.0.26. Blood is pre-alpha, so expect the language to move before 1.0.
+- **Status:** v0.2.0, built on Blood 0.0.26. Blood is pre-alpha, so expect the language to move before 1.0.
 
 ## License
 
