@@ -21,3 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Five tests covering line counting, empty input, JSON output and malformed JSON.
 - README with a captured screenshot, banner, mark and pass results.
 - MIT license (NovaTerra Ventures LLC) and version metadata.
+
+## 0.3.0 — 2026-12-30
+
+- Library split: `package.blood` at the repo root is the library (no `main`), so it can be fetched as a dependency by package name.
+- The CLI moved to `cli/`; `workspace.blood` members `[".", "cli"]`.
+- Tests stay with the library.
