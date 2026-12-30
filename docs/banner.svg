@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="vein">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#240a12"/>
+      <stop offset="1" stop-color="#43101f"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="220" fill="url(#bg)"/>
+    <g fill="none" stroke="#fb7185" stroke-width="3" opacity="0.28"><path d="M760 220 C820 150 900 150 960 90 C1010 42 1070 40 1200 30"/><path d="M960 90 C1010 120 1060 128 1120 120"/><path d="M860 160 C840 120 850 70 900 30"/><path d="M1050 200 C1090 170 1130 160 1200 150"/></g>
+    <g transform="translate(48,54)">
+      <g transform="scale(1.0)">
+  <rect width="112" height="112" rx="26" fill="#2a0d16"/>
+  <g stroke="#fb7185" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M34 96 C34 72 34 62 34 44"/>
+    <path d="M56 96 C56 66 56 50 56 30"/>
+    <path d="M78 96 C78 78 78 70 78 58"/>
+    <path d="M22 44 C22 30 30 22 44 20"/>
+    <path d="M44 20 C56 20 62 14 70 8"/>
+  </g>
+  <circle cx="70" cy="8" r="5" fill="#fecdd3"/>
+  <circle cx="22" cy="44" r="4" fill="#fda4af"/>
+</g>
+    </g>
+    <text x="196" y="112" fill="#ffffff" font-size="66" font-weight="700" font-family="Menlo, Monaco, Consolas, monospace">vein</text>
+    <text x="200" y="158" fill="#fda4af" font-size="25" font-family="Menlo, Monaco, Consolas, monospace">Count the lines. Tidy the JSON.</text>
+    <text x="1152" y="196" text-anchor="end" fill="#fda4af" font-size="16" font-family="Menlo, Monaco, Consolas, monospace" opacity="0.85">Blood 0.0.26 · v0.1.0 · MIT</text>
+  </g>
+</svg>
